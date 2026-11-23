@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export interface InputField {
   field: string;
@@ -9,21 +9,8 @@ export interface InputField {
 export default function useInputFields(fields: Pick<InputField, 'field' | 'required'>[]) {
   // state
   const [inputs, setInputs] = useState<InputField[]>(fields.slice());
-  const [valid, setValid] = useState<boolean>(false);
 
-  // useEffect
-  useEffect(() => {
-    let isValid = true;
-
-    for (const input of inputs) {
-      if (input.required && !input.value) {
-        isValid = false;
-        break;
-      }
-    }
-
-    setValid(isValid);
-  }, [inputs]);
+  const valid = inputs.every((input) => !input.required || !!input.value);
 
   // handle
   const handleChange = ({ field, value }: { field: string; value?: string }) => {

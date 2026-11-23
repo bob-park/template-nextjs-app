@@ -55,6 +55,7 @@ export default function useWebSocket({
       onDisconnect: () => {},
     });
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the client exists only once this effect has created it
     setClient(wsClient);
     wsClient.activate();
 
