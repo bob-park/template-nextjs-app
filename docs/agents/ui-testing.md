@@ -123,20 +123,15 @@ agent-browser finds elements through the accessibility tree. **An element with n
 - Clickable things are `<button>`, `<a>`, `<input>`, not a `div` with `onClick`. If a `div` is unavoidable, give it `role` and `tabIndex`.
 - Icon-only buttons need `aria-label`. Accessible names are user-visible copy, so they come from the message files `messages/<locale>.json` through `useTranslations` / `getTranslations` ([next-intl](./libs/next-intl.md)): `aria-label={t('open')}` (illustrative key), never a literal string.
 - Inputs get a name through `<label htmlFor>` or `aria-label`.
-- Expose state: `aria-checked` on toggles, radios, and checkboxes (as `LanguageSwitcher` does), `aria-expanded` on disclosure panels.
+- Expose state: `aria-checked` on toggles, radios, and checkboxes (native radios, as `SegmentedControl` uses for the language and theme switchers, expose it for free), `aria-expanded` on disclosure panels.
 - Loading, toasts, and errors use `role="status"` or `role="alert"`, so a snapshot can verify them. The shared toast already uses `role="alert"` (`src/shared/components/toast/Toast.tsx`).
 - Accessible names match the visible text and are unique within a page.
 - Unnamed or duplicate names found while testing go in the report as **accessibility issues**. Don't fix them in the same change.
 
-### Known issues (report, don't fix)
-
-- `ThemeSwitcher` buttons (`src/shared/components/theme/ThemeSwitcher.tsx`) have no `role="radio"` / `aria-checked`, so the current theme can't be read from the tree. Read it from `<html data-theme>` instead (see [Web notes](#web-notes)).
-- `logout` (`src/app/_layouts/Header.tsx`) and `돌아가기` (`src/app/not-found.tsx`, `src/app/forbidden.tsx`) are hard-coded strings, not messages.
-
 ## Web notes
 
 - Check every screen in light and dark (`theme` cookie, [theme](./libs/theme.md)) and in ko and en (`locale` cookie, [next-intl](./libs/next-intl.md)).
-- Read the current theme with `agent-browser --session "$SESSION" eval "document.documentElement.dataset.theme"`. Add a screenshot when the check is about how the theme looks.
+- Read the current theme from the `테마` / `Theme` radiogroup (the checked radio) or with `agent-browser --session "$SESSION" eval "document.documentElement.dataset.theme"`; the two must agree. Add a screenshot when the check is about how the theme looks.
 
 ## Scenarios
 
@@ -182,7 +177,7 @@ Write `.ui-test-results/<YYYYMMDD-HHmm>/report.md`. Save the snapshot output and
 - scenario / step, expected vs actual, evidence (snapshot, screenshot files), repro steps
 
 ## Accessibility issues
-- ThemeSwitcher: buttons lack aria-checked
+- <component>: <what is unnamed or duplicated>
 
 ## UX suggestions
 - (works, but hard to use — be specific)

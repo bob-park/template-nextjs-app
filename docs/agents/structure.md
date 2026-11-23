@@ -27,7 +27,7 @@ src/
 │       └── store/      # Zustand slice + types
 ├── shared/             # Reusable across domains
 │   ├── api/            # ky instance, common dto (PagedModel, PageRequest)
-│   ├── components/     # Cross-cutting components (toast, timeago, timecode, queries)
+│   ├── components/     # Cross-cutting components (toast, timeago, timecode, queries, segmented, i18n, theme)
 │   ├── hooks/          # Reusable hooks (useModal, useWebSocket, ...)
 │   ├── i18n/           # next-intl config, locale resolution, server action — see [next-intl](./libs/next-intl.md)
 │   ├── providers/      # React context providers (theme, ...)

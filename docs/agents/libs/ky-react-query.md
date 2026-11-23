@@ -100,7 +100,7 @@ export default function RQProvider({ children }: Readonly<{ children: React.Reac
   return (
     <QueryClientProvider client={queryClient}>
       {children}
-      <ReactQueryDevtools initialIsOpen={process.env.NODE_ENV !== 'production'} />
+      <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );
 }
@@ -108,7 +108,7 @@ export default function RQProvider({ children }: Readonly<{ children: React.Reac
 
 - `staleTime: 60s` — 60초 내 재조회 억제.
 - `refetchOnWindowFocus: false` — focus 마다 refetch 하지 않음.
-- Devtools 는 production 빌드에서 자동 비활성.
+- Devtools 는 닫힌 상태로 시작하고 (화면을 가리지 않도록), production 빌드에서는 자동 비활성.
 
 ## Root layout: `HydrationBoundary` + `dehydrate`
 

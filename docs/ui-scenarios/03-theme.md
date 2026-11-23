@@ -5,18 +5,15 @@
 
 ## Steps
 1. Snapshot the header, read `document.documentElement.dataset.theme` (`eval`), and screenshot the page.
-2. Click the theme button `dark` (`ThemeSwitcher`, `src/shared/components/theme/ThemeSwitcher.tsx`). Read the theme and screenshot right after.
+2. In the `테마` / `Theme` radiogroup, click the radio `다크` / `Dark` (`theme.dark`, `src/shared/components/theme/ThemeSwitcher.tsx`). Read the theme and screenshot right after.
 3. Reload the page. Read the theme and screenshot.
-4. Click `light`. Read the theme and screenshot.
+4. Click the radio `라이트` / `Light` (`theme.light`). Read the theme and screenshot.
 
 ## Expected
-- Step 2: colours switch to the dark theme right after the click, with no reload (the `setTheme` server action sets the `theme` cookie and re-renders).
+- Step 2: colours switch to the dark theme right after the click, with no reload (the `setTheme` server action sets the `theme` cookie and Next.js re-renders the layout).
 - Step 3: still dark after reload.
 - Step 4: back to light right after the click.
-- Judge the theme from `<html data-theme>` (`light` / `dark`); use the screenshots to check the colours actually changed.
-
-## Accessibility issues to record
-- `ThemeSwitcher` buttons have no `role="radio"` / `aria-checked`, so the current theme can't be read from the tree (known, don't fix).
+- At every step the checked radio and `<html data-theme>` (`light` / `dark`) agree; use the screenshots to check the colours actually changed.
 
 ## UX checks
 - Is the currently selected theme visually obvious?

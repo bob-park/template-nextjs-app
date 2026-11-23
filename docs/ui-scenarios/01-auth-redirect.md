@@ -11,7 +11,7 @@
 
 ## Expected
 - Step 2: the page shows the KeyFlow login form (account and password inputs). Note: the app gets there via `/login?callback=%2F` (`src/proxy.ts` → `src/app/login/route.ts`); a snapshot shows only the end of that chain, so don't claim the intermediate URL.
-- Step 4: the URL is `$BASE_URL/`; the header shows `username:` followed by a non-empty name (`src/app/_layouts/Header.tsx`).
+- Step 4: the URL is `$BASE_URL/`; the header shows the user's avatar and non-empty name next to the `로그아웃` / `Log out` link (`src/app/_layouts/Header.tsx`).
 - No `role="alert"` element at any step.
 
 ## Evidence rules

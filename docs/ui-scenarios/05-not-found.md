@@ -5,14 +5,11 @@
 
 ## Steps
 1. Navigate to `$BASE_URL/__ui-test-not-found`. Snapshot and screenshot.
-2. Click the button `돌아가기`. Snapshot.
+2. Click the button `돌아가기` / `Go back` (`common.back`). Snapshot.
 
 ## Expected
-- Step 1: the not-found screen (`src/app/not-found.tsx`) with a button named `돌아가기`.
+- Step 1: the not-found screen (`src/app/not-found.tsx`) with a button named `돌아가기` / `Go back`.
 - Step 2: back on `$BASE_URL/` with the header visible.
-
-## Accessibility issues to record
-- `돌아가기` is a hard-coded string, not a message (known, don't fix).
 
 ## UX checks
 - Does the screen say in words that the page doesn't exist, or only show an animation?
