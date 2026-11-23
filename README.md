@@ -27,9 +27,9 @@ side 에서 better-auth 로부터 access token 을 조회하여 `Authorization: 
 |------------------------------|-------------------------------------------------------------|--------------------------------------------------------------|
 | `BETTER_AUTH_URL`            | better-auth base URL (배포된 web 의 실제 URL)               |                                                              |
 | `BETTER_AUTH_SECRET`         | better-auth secret                                          | [generate-secret](https://better-auth.com/docs/installation) |
-| `KEYFLOW_AUTH_HOST`          | OAuth 2.0 Authorization Server host                         |                                                              |
-| `KEYFLOW_AUTH_CLIENT_ID`     | OAuth 2.0 client id                                         |                                                              |
-| `KEYFLOW_AUTH_CLIENT_SECRET` | OAuth 2.0 client secret                                     |                                                              |
+| `OAUTH_HOST`          | OAuth 2.0 Authorization Server host                         |                                                              |
+| `OAUTH_CLIENT_ID`     | OAuth 2.0 client id                                         |                                                              |
+| `OAUTH_CLIENT_SECRET` | OAuth 2.0 client secret                                     |                                                              |
 | `API_HOST`                   | API proxy 대상 host (`/api/**` 요청이 전달되는 backend API) |                                                              |
 
 ### Redirect URI

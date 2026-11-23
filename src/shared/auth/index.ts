@@ -2,7 +2,7 @@ import { betterAuth } from 'better-auth';
 import { nextCookies } from 'better-auth/next-js';
 import { genericOAuth } from 'better-auth/plugins';
 
-const { KEYFLOW_AUTH_HOST, KEYFLOW_AUTH_CLIENT_ID, KEYFLOW_AUTH_CLIENT_SECRET } = process.env;
+const { OAUTH_HOST, OAUTH_CLIENT_ID, OAUTH_CLIENT_SECRET } = process.env;
 
 export type Session = typeof auth.$Infer.Session;
 export type SessionUser = Session['user'];
@@ -30,9 +30,9 @@ export const auth = betterAuth({
       config: [
         {
           providerId: 'keyflow-auth',
-          clientId: KEYFLOW_AUTH_CLIENT_ID || '',
-          clientSecret: KEYFLOW_AUTH_CLIENT_SECRET,
-          discoveryUrl: `${KEYFLOW_AUTH_HOST}/.well-known/openid-configuration`,
+          clientId: OAUTH_CLIENT_ID || '',
+          clientSecret: OAUTH_CLIENT_SECRET,
+          discoveryUrl: `${OAUTH_HOST}/.well-known/openid-configuration`,
           scopes: ['openid', 'profile', 'users:read:summary'],
           overrideUserInfo: true,
           mapProfileToUser: (profile) => {

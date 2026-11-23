@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { auth } from '@/shared/auth';
 
-const { KEYFLOW_AUTH_HOST, BETTER_AUTH_URL } = process.env;
+const { OAUTH_HOST, BETTER_AUTH_URL } = process.env;
 
 export async function GET(request: NextRequest) {
   const nextHeaders = await headers();
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
     asResponse: true,
   });
 
-  const endSession = new URL(`${KEYFLOW_AUTH_HOST}/connect/logout`);
+  const endSession = new URL(`${OAUTH_HOST}/connect/logout`);
 
   if (idToken) {
     endSession.searchParams.set('id_token_hint', idToken);
