@@ -55,5 +55,5 @@ docker-compose*dev.yml
 .gstack/
 .superpowers/
 
-# agent-desktop UI test reports
+# UI test reports
 .ui-test-results/

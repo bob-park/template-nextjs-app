@@ -11,7 +11,7 @@ frontmatter (`title`, `scope`, `applies_to`, `related`) 와 TL;DR blockquote 로
 
 In the `superpowers` workflow, after every task is done and the whole-branch code review is finished, do this **before** `finishing-a-development-branch`:
 
-1. List the UI files this branch changed: `git diff <base>...HEAD --name-only` (`<base>` is `develop` for `feature/*`, `main` for `hotfix/*`). UI files are `src/**/*.{tsx,css}` and `messages/{en,ko}.json`.
+1. List the UI files this branch changed: `git diff <base>...HEAD --name-only` (`<base>` is `develop` for `feature/*`, `main` for `hotfix/*`; use `main` if `develop` does not exist yet). UI files are `src/**/*.{tsx,css}` and `messages/{en,ko}.json`.
 2. If any UI file changed, run the `better-interface` skill from `jakubkrehel/skills` (it covers the other `better-*` skills in one ranked report), scoped to the screens and components this branch changed. Don't review screens the branch didn't touch. If the skill isn't installed, stop and tell the user; don't skip the step.
 3. Treat `HIGH` findings like Critical/Important code-review findings: fix them, then rerun `yarn lint` and recheck light/dark and ko/en ([UI Testing](docs/agents/ui-testing.md)). Report the rest as a list; don't fix them.
 4. Never make a design change the plan doesn't contain without asking first. This includes a `HIGH` fix that changes how the UI looks (tokens, colors, layout, copy).
@@ -21,7 +21,7 @@ In the `superpowers` workflow, after every task is done and the whole-branch cod
 ### Foundations
 - [Project Overview](docs/agents/overview.md) — KeyFlow 연동 (better-auth) Next.js 템플릿의 목적과 경계
 - [Tech Stack](docs/agents/tech-stack.md) — 언어/프레임워크/라이브러리 핀 버전 위치
-- [Directory & Layout Rules](docs/agents/structure.md) — `src/` 트리, 도메인 추가 절차, `_layout/` 규칙
+- [Directory & Layout Rules](docs/agents/structure.md) — `src/` 트리, 도메인 추가 절차, `_layouts/` 규칙
 
 ### Conventions (`src/**/*.{ts,tsx}`)
 - [Module & Path Aliases](docs/agents/conventions/module-aliases.md)
@@ -43,7 +43,13 @@ In the `superpowers` workflow, after every task is done and the whole-branch cod
 - [Build & Release](docs/agents/workflows/build-release.md) — Docker buildx bake, version pattern
 
 ### Testing
-- [UI Testing](docs/agents/ui-testing.md) — agent-desktop + Chrome 으로 실행 중인 앱 검증, P0 시나리오 `docs/ui-scenarios/`, 리포트 `.ui-test-results/`
+- [UI Testing](docs/agents/ui-testing.md) — `agent-browser` skill 로 실행 중인 앱 검증, P0 시나리오 `docs/ui-scenarios/`, 리포트 `.ui-test-results/`
+
+## UI Testing (agent-browser)
+
+- Look at or test the running app with the `agent-browser` skill ([vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)); follow [UI Testing](docs/agents/ui-testing.md) for the session, login, scenarios, and report rules.
+- Before the first `agent-browser` command in a session, run `agent-browser skills get core` and follow it.
+- If the skill or CLI isn't installed, stop and tell the user; don't skip the test or switch to another browser tool.
 
 ## Auth (better-auth)
 

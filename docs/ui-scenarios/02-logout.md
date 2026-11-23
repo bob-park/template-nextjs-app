@@ -1,11 +1,11 @@
 # 02-logout: Logout ends both sessions
 
 - Priority: P0
-- Preconditions: Test Chrome launched per [ui-testing](../agents/ui-testing.md#setup); `yarn dev` running at the `BETTER_AUTH_URL` origin (`$BASE_URL`). Mark `N/A (no test account)` or `N/A (KeyFlow unreachable)` per ui-testing. Logged in (run 01 first). If not logged in, re-run 01 steps 1–3 first (same credential rules).
+- Preconditions: agent-browser session opened per [ui-testing](../agents/ui-testing.md#setup); `yarn dev` running at the `BETTER_AUTH_URL` origin (`$BASE_URL`). Mark `N/A (no test account)` or `N/A (KeyFlow unreachable)` per ui-testing. Logged in (run 01 first). If not logged in, re-run 01 steps 1–3 first (same credential rules).
 
 ## Steps
 1. Snapshot the app page and click the link `logout` in the header (`src/app/_layouts/Header.tsx`).
-2. Snapshot after the redirects settle and record the final URL from the address bar.
+2. Snapshot after the redirects settle and record the final URL (`get url`).
 3. Navigate to `$BASE_URL/` again and snapshot.
 
 ## Expected
