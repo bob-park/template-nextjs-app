@@ -27,13 +27,15 @@ side 에서 better-auth 로부터 access token 을 조회하여 `Authorization: 
 |------------------------------|-------------------------------------------------------------|--------------------------------------------------------------|
 | `BETTER_AUTH_URL`            | better-auth base URL (배포된 web 의 실제 URL)               |                                                              |
 | `BETTER_AUTH_SECRET`         | better-auth secret                                          | [generate-secret](https://better-auth.com/docs/installation) |
-| `OAUTH_HOST`          | OAuth 2.0 Authorization Server host                         |                                                              |
-| `OAUTH_CLIENT_ID`     | OAuth 2.0 client id                                         |                                                              |
-| `OAUTH_CLIENT_SECRET` | OAuth 2.0 client secret                                     |                                                              |
+| `OAUTH_PROVIDER_ID`          | better-auth OAuth provider id (callback 경로에 사용)         | 미설정 시 `default`                                          |
+| `OAUTH_HOST`                 | OAuth 2.0 Authorization Server host                         |                                                              |
+| `OAUTH_CLIENT_ID`            | OAuth 2.0 client id                                         |                                                              |
+| `OAUTH_CLIENT_SECRET`        | OAuth 2.0 client secret                                     |                                                              |
+| `OAUTH_SCOPES`               | 요청할 scope 목록 (공백으로 구분)                            | 예: `openid profile`                                         |
 | `API_HOST`                   | API proxy 대상 host (`/api/**` 요청이 전달되는 backend API) |                                                              |
 
 ### Redirect URI
-- {HOST}/api/auth/callback/keyflow-auth
+- {HOST}/api/auth/callback/{OAUTH_PROVIDER_ID}
 
 ## Spec
 

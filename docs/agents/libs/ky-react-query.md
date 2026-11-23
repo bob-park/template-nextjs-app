@@ -36,13 +36,13 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 
 import { Conference } from '@/domain/conferences/apis/conferences.dto';
-import { auth } from '@/shared/auth';
+import { auth, providerId } from '@/shared/auth';
 
 const { API_HOST } = process.env;
 
 const getConference = cache(async (id: string) => {
   const { accessToken } = await auth.api.getAccessToken({
-    body: { providerId: 'keyflow-auth' },
+    body: { providerId },
     headers: await headers(),
   });
 

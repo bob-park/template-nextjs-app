@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { auth } from '@/shared/auth';
+import { auth, providerId } from '@/shared/auth';
 
 export async function GET(request: NextRequest) {
   const callback = request.nextUrl.searchParams.get('callback') ?? '/';
 
   const { url } = await auth.api.signInSocial({
     body: {
-      provider: 'keyflow-auth',
+      provider: providerId,
       callbackURL: callback,
     },
     headers: request.headers,
