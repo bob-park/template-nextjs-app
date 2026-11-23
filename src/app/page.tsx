@@ -19,7 +19,7 @@ export default function Home() {
 
       <h1 className="mt-4 text-4xl leading-[1.17] font-bold tracking-[-1px] sm:text-5xl">{t('title')}</h1>
 
-      <p className="text-neutral mt-4">{t('description')}</p>
+      <p className="text-neutral mt-4 text-pretty break-keep">{t('description')}</p>
 
       <button type="button" className="btn btn-primary mt-6" onClick={() => push(t('toastMessage'), 'message')}>
         {t('toastButton')}

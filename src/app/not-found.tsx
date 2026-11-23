@@ -14,7 +14,7 @@ export default function NotFound() {
 
   return (
     <div className="flex w-full flex-1 flex-col items-center justify-center gap-3 px-6 py-10">
-      <div className="rounded-box w-96 max-w-full dark:bg-white dark:p-4">
+      <div role="img" aria-label={t('notFound')} className="rounded-box w-96 max-w-full dark:bg-white dark:p-4">
         <Lottie src={NotFoundLottie} autoplay loop />
       </div>
 

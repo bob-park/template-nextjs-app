@@ -31,7 +31,7 @@ export default function SegmentedControl<T extends string>({
     <fieldset
       role="radiogroup"
       aria-label={label}
-      disabled={disabled}
+      aria-busy={disabled}
       className={cx('bg-base-200 rounded-field inline-flex gap-0.5 p-[3px]', disabled && 'opacity-60')}
     >
       {options.map((option) => {
@@ -51,7 +51,7 @@ export default function SegmentedControl<T extends string>({
               name={name}
               className="sr-only"
               checked={active}
-              onChange={() => onChange(option.value)}
+              onChange={() => !disabled && onChange(option.value)}
             />
             {option.label}
           </label>

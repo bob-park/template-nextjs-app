@@ -54,9 +54,9 @@ export default function Toast({ message, timeout, onRemove }: Readonly<ToastProp
         'border-base-300 bg-base-100 text-base-content shadow-toast dark:bg-base-200 border',
         'animate-[toast-in_0.35s_cubic-bezier(0.2,0.9,0.3,1)] motion-reduce:animate-none',
         'transition-[opacity,translate] duration-300',
-        { 'translate-x-6 opacity-0': isLeaving },
+        { 'opacity-0 motion-safe:translate-x-6': isLeaving },
       )}
-      role="alert"
+      role={message.level === 'error' ? 'alert' : 'status'}
       // Click anywhere to dismiss; the ✕ button stays for keyboard users.
       onClick={handleClose}
       onTransitionEnd={handleTransitionEnd}
@@ -80,7 +80,7 @@ export default function Toast({ message, timeout, onRemove }: Readonly<ToastProp
         {/* animation 은 class, duration 만 inline — shorthand 를 inline 으로 합치면 animation-play-state:running 이 인라인으로 박혀 hover pause 가 깨진다 */}
         <div
           className={cx(
-            'h-full animate-[toast-shrink_linear_forwards] group-hover:[animation-play-state:paused]',
+            'h-full animate-[toast-shrink_linear_forwards] group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused]',
             levelStyle.bar,
           )}
           style={{ animationDuration: `${timeout}s` }}

@@ -6,7 +6,9 @@
   "common": {
     "appName": "Template",
     "logout": "Log out",
-    "back": "Go back"
+    "back": "Go back",
+    "notFound": "Page not found",
+    "forbidden": "Access denied"
   },
   "language": {
     "label": "Language"

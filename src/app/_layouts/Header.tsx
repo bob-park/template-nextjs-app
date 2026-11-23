@@ -33,7 +33,9 @@ export default async function Header() {
         {username && (
           <div className="flex items-center gap-2">
             <UserAvatar size="md" username={username} src={userinfo?.image} />
-            <span className="max-w-40 truncate text-sm font-medium">{username}</span>
+            <span className="max-w-40 truncate text-sm font-medium" title={username}>
+              {username}
+            </span>
           </div>
         )}
 

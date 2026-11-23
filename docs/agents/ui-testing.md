@@ -124,7 +124,7 @@ agent-browser finds elements through the accessibility tree. **An element with n
 - Icon-only buttons need `aria-label`. Accessible names are user-visible copy, so they come from the message files `messages/<locale>.json` through `useTranslations` / `getTranslations` ([next-intl](./libs/next-intl.md)): `aria-label={t('open')}` (illustrative key), never a literal string.
 - Inputs get a name through `<label htmlFor>` or `aria-label`.
 - Expose state: `aria-checked` on toggles, radios, and checkboxes (native radios, as `SegmentedControl` uses for the language and theme switchers, expose it for free), `aria-expanded` on disclosure panels.
-- Loading, toasts, and errors use `role="status"` or `role="alert"`, so a snapshot can verify them. The shared toast already uses `role="alert"` (`src/shared/components/toast/Toast.tsx`).
+- Loading, toasts, and errors use `role="status"` or `role="alert"`, so a snapshot can verify them. The shared toast uses `role="alert"` for `error` and `role="status"` for `message` / `success` (`src/shared/components/toast/Toast.tsx`).
 - Accessible names match the visible text and are unique within a page.
 - Unnamed or duplicate names found while testing go in the report as **accessibility issues**. Don't fix them in the same change.
 
