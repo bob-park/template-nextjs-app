@@ -1,6 +1,6 @@
 ---
 title: Dev Environment & Lint/Format
-scope: package.json, eslint.config.mjs, .mise.toml
+scope: package.json, eslint.config.mjs, mise.toml
 applies_to: setting up Node/yarn, running scripts, pre-commit lint/format
 related:
   - ../tech-stack.md
@@ -9,12 +9,12 @@ related:
 
 # Dev Environment & Lint/Format
 
-> Node / yarn 버전은 `mise` 로 동기화 (`.mise.toml`). 커밋 전 `yarn lint` 필수, 포매팅은 `yarn prettier`. 테스트 러너는 아직 없음.
+> Node / yarn 버전은 `mise` 로 동기화 (`mise.toml`). 커밋 전 `yarn lint` 필수, 포매팅은 `yarn prettier`. 테스트 러너는 아직 없음.
 
 ## Environment
 
-- **Node / yarn version manager:** `mise` (`.mise.toml`). First-time setup: `mise trust && mise install`.
-- **Package manager:** `yarn@4.18.1` installed by `mise` (not corepack). Keep `.mise.toml` and `package.json#packageManager` in sync.
+- **Node / yarn version manager:** `mise` (`mise.toml`). First-time setup: `mise trust && mise install`.
+- **Package manager:** `yarn@4.18.1` installed by `mise` (not corepack). Keep `mise.toml` and `package.json#packageManager` in sync.
 
 ## Common scripts
 

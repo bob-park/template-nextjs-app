@@ -35,7 +35,7 @@ src/
 │   ├── store/          # Root Zustand store (combines domain slices)
 │   └── dayjs/          # dayjs configuration / locale setup
 ├── utils/              # Pure utility functions (no React, no I/O)
-└── proxy.ts            # Auth proxy logic — call from a Next.js middleware
+└── proxy.ts            # Session guard — Next.js 16 `proxy` file convention (exports `proxy` + `config.matcher`)
 
 messages/               # next-intl translation messages — messages/<locale>.json — see [next-intl](./libs/next-intl.md)
 ```

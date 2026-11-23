@@ -32,10 +32,7 @@
 
 1. `./docs/design/` 에 적용 가능한 prompt 템플릿이 있는지 먼저 확인한다.
 2. superpowers brainstorming 단계에서 항상 visual companion 을 사용한다.
-3. `ui-ux-pro-max` 스킬을 사용해 최소 3개 이상의 정적 HTML 목업을 임시
-   디렉토리에 작성한다.
-4. `npx serve <dir>` 또는 `python3 -m http.server` 로 로컬 HTTP 서버를
-   구동하고, 접속 URL과 포트를 사용자에게 안내한다.
-5. 사용자 피드백을 받아 반복 작업한 뒤, 최종 합의된 디자인만 실제
+3. `ui-ux-pro-max` 스킬을 사용해 최소 3개 이상의 목업을 작성하고, visual
+   companion 으로 사용자에게 보여준다.
+4. 사용자 피드백을 받아 반복 작업한 뒤, 최종 합의된 디자인만 실제
    `src/` 코드에 반영한다.
-6. 작업 종료 시 HTTP 서버를 정리한다.

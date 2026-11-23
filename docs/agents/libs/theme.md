@@ -13,7 +13,7 @@ related:
 
 ## Storage
 
-- Cookie 이름: `theme` (상수는 root layout 과 server action 양쪽에 `COOKIE_NAME_THEME` 으로 정의).
+- Cookie 이름: `theme` (상수는 root layout, `_layouts/Header.tsx`, server action 에 각각 `COOKIE_NAME_THEME` 으로 정의).
 - 값: `'light' | 'dark'` 등 `Theme` 타입 (정의: `src/shared/providers/theme/ThemeProvider.tsx`).
 - Default: cookie 가 없으면 `'light'`.
 - 적용 위치: root layout 의 `<html data-theme={theme}>` — Tailwind `@custom-variant dark` 와 daisyUI theme 둘 다 이 attribute 로 분기.
@@ -33,7 +33,11 @@ const COOKIE_NAME_THEME = 'theme';
 export async function setTheme(theme: Theme) {
   const cookieStore = await cookies();
 
-  cookieStore.set(COOKIE_NAME_THEME, theme);
+  cookieStore.set(COOKIE_NAME_THEME, theme, {
+    path: '/',
+    maxAge: 60 * 60 * 24 * 365, // 365 days
+    sameSite: 'lax',
+  });
 }
 ```
 
@@ -56,7 +60,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const theme = (cookieStore.get(COOKIE_NAME_THEME)?.value ?? 'light') as Theme;
 
   return (
-    <html lang="ko" data-theme={theme}>
+    <html lang={htmlLang} data-theme={theme}> {/* htmlLang: see next-intl.md */}
       <body>{children}</body>
     </html>
   );

@@ -22,8 +22,7 @@ related:
 - React Query keys follow `[domain, ...specifier]`:
   - `['users']`, `['users', id]`, `['users', 'check', userId]`, `['users', 'register']`, etc.
   - Sub-resource keys nest the sub-resource name: `['sessions', 'chairs', sessionId]`, `['sessions', 'reviewers', sessionId, id]`.
-  - Short keys like `['me']` (the current user) are accepted as legacy exceptions but new code should prefer the `[domain, ...specifier]` shape.
-- Mutation hooks accept `QueryMutationHandle<T>` (ambient global type with `onSuccess`/`onError`) and return `{ <verb>: mutate, isLoading: isPending }`.
+- Mutation hooks accept `QueryMutationHandle<T>` (`onSuccess`/`onError`, imported from `@/shared/queries`) and return `{ <verb>: mutate, isLoading: isPending }`.
 - Pagination uses `PagedModel<T>` and the `getNextPageParams` helper from `@/shared/api`.
 
 ## Server-side: `fetch` + React `cache()`
@@ -107,7 +106,7 @@ export default function RQProvider({ children }: Readonly<{ children: React.Reac
 }
 ```
 
-- `staleTime: 60s` — admin tool 특성상 60초 내 재조회 억제.
+- `staleTime: 60s` — 60초 내 재조회 억제.
 - `refetchOnWindowFocus: false` — focus 마다 refetch 하지 않음.
 - Devtools 는 production 빌드에서 자동 비활성.
 
