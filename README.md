@@ -1,18 +1,18 @@
 이 Repository 는 Next JS 에 설정이 모두 완료된 Repository 이다. (feat. Bob Park)
 
-## `KeyFlow Authorization Server` 연동 (better-auth)
+## OAuth 2.0 로그인 연동 (better-auth)
 
 [better-auth](https://www.better-auth.com/) 의 `genericOAuth` plugin (PKCE) 을 사용하여
-`KeyFlow Authorization Server` 와 직접 연동한다. 로그인되어 있지 않은 경우 `src/proxy.ts` 에서 `/login` 으로 `redirect` 한다.
+OAuth 2.0 Authorization Server 와 직접 연동한다. 로그인되어 있지 않은 경우 `src/proxy.ts` 에서 `/login` 으로 `redirect` 한다.
 
 ### login / logout — route handler
 
 `/login`, `/logout` 은 page 가 아닌 **route handler** (`src/app/login/route.ts`,
 `src/app/logout/route.ts`) 로 구현되어 있다. 실제 route 로 React rendering 하지 않고 바로 redirect 된다.
 
-- `/login` — better-auth `signInSocial` 로 KeyFlow authorize URL 을 생성하여 redirect 한다.
+- `/login` — better-auth `signInSocial` 로 authorize URL 을 생성하여 redirect 한다.
   `?callback=` query 로 로그인 후 이동할 경로를 지정할 수 있다.
-- `/logout` — better-auth session `signOut` 후, KeyFlow 의 OIDC end session endpoint (`/connect/logout`) 로 `id_token_hint`
+- `/logout` — better-auth session `signOut` 후, Authorization Server 의 OIDC end session endpoint (`/connect/logout`) 로 `id_token_hint`
   와 함께 redirect 하여 SSO session 까지 종료한다.
 
 ### API proxy — access token 비노출
@@ -27,9 +27,9 @@ side 에서 better-auth 로부터 access token 을 조회하여 `Authorization: 
 |------------------------------|-------------------------------------------------------------|--------------------------------------------------------------|
 | `BETTER_AUTH_URL`            | better-auth base URL (배포된 web 의 실제 URL)               |                                                              |
 | `BETTER_AUTH_SECRET`         | better-auth secret                                          | [generate-secret](https://better-auth.com/docs/installation) |
-| `KEYFLOW_AUTH_HOST`          | KeyFlow Authorization Server host                           |                                                              |
-| `KEYFLOW_AUTH_CLIENT_ID`     | KeyFlow OAuth client id                                     |                                                              |
-| `KEYFLOW_AUTH_CLIENT_SECRET` | KeyFlow OAuth client secret                                 |                                                              |
+| `KEYFLOW_AUTH_HOST`          | OAuth 2.0 Authorization Server host                         |                                                              |
+| `KEYFLOW_AUTH_CLIENT_ID`     | OAuth 2.0 client id                                         |                                                              |
+| `KEYFLOW_AUTH_CLIENT_SECRET` | OAuth 2.0 client secret                                     |                                                              |
 | `API_HOST`                   | API proxy 대상 host (`/api/**` 요청이 전달되는 backend API) |                                                              |
 
 ### Redirect URI
@@ -82,7 +82,7 @@ src
 │   │   ├── auth
 │   │   │   └── [...all] # better-auth handler
 │   │   └── health # health check api
-│   ├── login # route handler — rendering 없이 KeyFlow authorize 로 redirect
+│   ├── login # route handler — rendering 없이 authorize URL 로 redirect
 │   └── logout # route handler — session signout + OIDC end session
 ├── domain # domain
 │   └── users
