@@ -15,7 +15,7 @@ related:
 - **Framework:** Next.js 16 (App Router), React 19
 - **Styling:** Tailwind CSS 4, daisyUI 5
 - **State / Data:** TanStack Query 5, Zustand 5 (immer + devtools middleware)
-- **HTTP / Realtime:** ky, sockjs-client, @stomp/stompjs
+- **HTTP / Realtime:** ky, @stomp/stompjs (native WebSocket)
 - **Date / Utility:** dayjs, classnames, lodash, uuid, immer, overlay-kit
 - **UI Utilities:** react-icons, timeago-react (+ timeago.js), lottie-react
 - **Lint / Format:** `@bob-park/eslint-config-bobpark`, `@bob-park/prettier-config-bobpark`

@@ -1,18 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import { Client, StompSubscription } from '@stomp/stompjs';
-import SockJS from 'sockjs-client';
 
 interface WebSocketProps {
   host: string;
-  auth?: {
-    userId: string;
+  auth: {
+    accessToken: string;
   };
   destination: {
-    pub?: string;
-    sub?: string;
+    pub: string;
+    sub: string;
   };
   onConnect?: () => void;
   onSubscribe?: (data: string) => void;
@@ -27,15 +26,12 @@ export default function useWebSocket({
   onSubscribe,
   onClose,
 }: Readonly<WebSocketProps>) {
-  // state
-  const [client, setClient] = useState<Client>();
-
   // useEffect
   useEffect(() => {
     let subscription: StompSubscription | null = null;
 
     const wsClient = new Client({
-      webSocketFactory: () => new SockJS(host),
+      webSocketFactory: () => new WebSocket(host),
       reconnectDelay: 5000,
       heartbeatIncoming: 4000,
       heartbeatOutgoing: 4000,
@@ -47,7 +43,7 @@ export default function useWebSocket({
               onSubscribe && onSubscribe(message.body);
             },
             {
-              userId: auth?.userId || '',
+              Authorization: `Bearer ${auth.accessToken}`,
             },
           );
         }
@@ -55,21 +51,16 @@ export default function useWebSocket({
       onDisconnect: () => {},
     });
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the client exists only once this effect has created it
-    setClient(wsClient);
     wsClient.activate();
 
     onConnect?.();
 
     return () => {
-      subscription &&
-        subscription.unsubscribe({ destination: destination.sub || '', userUniqueId: auth?.userId || '' });
+      subscription && subscription.unsubscribe({ destination: destination.sub });
 
       onClose?.();
 
       wsClient.deactivate();
     };
   }, []);
-
-  return [client];
 }

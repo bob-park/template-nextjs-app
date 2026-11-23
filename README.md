@@ -51,7 +51,6 @@ side 에서 better-auth 로부터 access token 을 조회하여 `Authorization: 
 - tailwindcss 4
 - daisyui 5
 - zustand 5
-- sockjs
 
 ## eslint + prettier
 
