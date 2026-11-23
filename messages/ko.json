@@ -2,5 +2,34 @@
   "metadata": {
     "title": "template nextjs 앱",
     "description": "이것은 템플릿 nextjs 앱입니다."
+  },
+  "common": {
+    "appName": "Template",
+    "logout": "로그아웃",
+    "back": "돌아가기"
+  },
+  "language": {
+    "label": "언어"
+  },
+  "theme": {
+    "label": "테마",
+    "light": "라이트",
+    "dark": "다크"
+  },
+  "home": {
+    "badge": "로그인됨",
+    "title": "Next.js 템플릿",
+    "description": "OAuth 2.0 로그인, 다국어, 테마 전환이 설정된 시작점입니다. 이 화면을 지우고 앱을 만들기 시작하세요.",
+    "toastButton": "토스트 띄우기",
+    "toastMessage": "토스트 예시입니다."
+  },
+  "footer": {
+    "copyright": "© {year} Template"
+  },
+  "toast": {
+    "message": "알림",
+    "success": "완료",
+    "error": "오류",
+    "close": "닫기"
   }
 }

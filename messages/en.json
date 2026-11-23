@@ -2,5 +2,34 @@
   "metadata": {
     "title": "template nextjs app",
     "description": "this is template nextjs app"
+  },
+  "common": {
+    "appName": "Template",
+    "logout": "Log out",
+    "back": "Go back"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "home": {
+    "badge": "Signed in",
+    "title": "Next.js template",
+    "description": "A starting point with OAuth 2.0 login, i18n, and theme switching set up. Delete this screen and start building your app.",
+    "toastButton": "Show a toast",
+    "toastMessage": "This is a sample toast."
+  },
+  "footer": {
+    "copyright": "© {year} Template"
+  },
+  "toast": {
+    "message": "Notice",
+    "success": "Done",
+    "error": "Error",
+    "close": "Close"
   }
 }

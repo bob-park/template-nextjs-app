@@ -1,3 +1,3 @@
 export default function Contents({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <main className="w-full">{children}</main>;
+  return <main className="flex w-full flex-1 flex-col">{children}</main>;
 }

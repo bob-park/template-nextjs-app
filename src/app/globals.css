@@ -1,7 +1,94 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-@plugin 'daisyui';
+/* built-in themes are off; `light` and `dark` below are the only themes */
+@plugin 'daisyui' {
+  themes: false;
+}
+
+/* Kraken tokens — source: docs/design/kraken-design.md */
+@plugin 'daisyui/theme' {
+  name: 'light';
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f6f6f8;
+  --color-base-300: #dedee5;
+  --color-base-content: #101114;
+  --color-primary: #7132f5;
+  --color-primary-content: #ffffff;
+  --color-secondary: #5741d8;
+  --color-secondary-content: #ffffff;
+  --color-neutral: #686b82;
+  --color-neutral-content: #ffffff;
+  --color-success: #149e61;
+  --color-success-content: #ffffff;
+  --color-error: #d1293d;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+
+  --depth: 0;
+  --noise: 0;
+}
+
+/* dark values are this template's proposal; the design doc defines light only */
+@plugin 'daisyui/theme' {
+  name: 'dark';
+  prefersdark: false;
+  color-scheme: dark;
+
+  --color-base-100: #101114;
+  --color-base-200: #17181d;
+  --color-base-300: #2c2d36;
+  --color-base-content: #f3f3f6;
+  --color-primary: #7132f5;
+  --color-primary-content: #ffffff;
+  --color-secondary: #855bfb;
+  --color-secondary-content: #ffffff;
+  --color-neutral: #9497a9;
+  --color-neutral-content: #101114;
+  --color-success: #149e61;
+  --color-success-content: #ffffff;
+  --color-error: #d1293d;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --shadow-subtle: 0 4px 24px rgba(0, 0, 0, 0.03);
+  --shadow-micro: 0 1px 4px rgba(16, 24, 40, 0.04);
+  --shadow-toast: 0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(16, 24, 40, 0.04);
+}
+
+/* icon / text colors on the soft level tints. success = Kraken "Green Dark"; error red and the dark values are this template's proposal */
+:root {
+  --success-strong: #026b3f;
+  --error-strong: #a3182b;
+  --message-strong: #7132f5;
+}
+
+[data-theme='dark'] {
+  --success-strong: #4fd49b;
+  --error-strong: #ff7a8a;
+  --message-strong: #855bfb;
+}
+
+@theme inline {
+  --color-success-strong: var(--success-strong);
+  --color-error-strong: var(--error-strong);
+  --color-message-strong: var(--message-strong);
+  --font-sans: var(--font-plex), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
 
 @keyframes toast-in {
   from {

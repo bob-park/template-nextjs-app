@@ -5,20 +5,22 @@ import { useRouter } from 'next/navigation';
 import ForbiddenLottie from '@/app/forbidden.json';
 
 import { Lottie } from 'lottie-react';
+import { useTranslations } from 'next-intl';
 
 export default function Forbidden() {
   // hooks
   const router = useRouter();
+  const t = useTranslations('common');
 
   return (
-    <div className="flex h-[calc(100vh-100px)] w-full flex-col items-center justify-center gap-3">
-      <div className="w-96">
+    <div className="flex w-full flex-1 flex-col items-center justify-center gap-3 px-6 py-10">
+      <div className="rounded-box w-96 max-w-full dark:bg-white dark:p-4">
         <Lottie src={ForbiddenLottie} autoplay loop />
       </div>
 
       <div className="">
-        <button className="btn btn-info rounded-full px-10 text-white" onClick={() => router.push('/')}>
-          돌아가기
+        <button type="button" className="btn btn-primary px-10" onClick={() => router.push('/')}>
+          {t('back')}
         </button>
       </div>
     </div>

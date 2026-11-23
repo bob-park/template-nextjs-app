@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 
 import Image from 'next/image';
@@ -28,8 +30,8 @@ export default function UserAvatar({ src, size = 'base', username }: Readonly<Us
         {src && !isError ? (
           <Image className="size-full rounded-full" src={src} alt="user-avatar" fill onError={() => setIsError(true)} />
         ) : (
-          <div className="flex size-full items-center justify-center rounded-full bg-black">
-            <span className="text-white">{username.charAt(0).toUpperCase()}</span>
+          <div className="bg-primary text-primary-content flex size-full items-center justify-center rounded-full font-bold">
+            <span>{username.charAt(0).toUpperCase()}</span>
           </div>
         )}
       </div>

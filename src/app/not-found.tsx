@@ -3,22 +3,24 @@
 import { useRouter } from 'next/navigation';
 
 import { Lottie } from 'lottie-react';
+import { useTranslations } from 'next-intl';
 
 import NotFoundLottie from './not-found.json';
 
 export default function NotFound() {
   // hooks
   const router = useRouter();
+  const t = useTranslations('common');
 
   return (
-    <div className="flex h-[calc(100vh-100px)] w-full flex-col items-center justify-center gap-3 overflow-y-auto">
-      <div className="w-96">
+    <div className="flex w-full flex-1 flex-col items-center justify-center gap-3 px-6 py-10">
+      <div className="rounded-box w-96 max-w-full dark:bg-white dark:p-4">
         <Lottie src={NotFoundLottie} autoplay loop />
       </div>
 
       <div className="">
-        <button className="btn btn-info rounded-full px-10 text-white" onClick={() => router.push('/')}>
-          돌아가기
+        <button type="button" className="btn btn-primary px-10" onClick={() => router.push('/')}>
+          {t('back')}
         </button>
       </div>
     </div>
