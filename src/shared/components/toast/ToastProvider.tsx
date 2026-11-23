@@ -6,7 +6,7 @@ import { v4 as uuid } from 'uuid';
 
 import Toast from './Toast';
 
-export type MessageLevel = 'success' | 'warning' | 'error' | 'info' | 'message';
+export type MessageLevel = 'message' | 'success' | 'error';
 
 export interface ToastMessage {
   id: string;
@@ -62,7 +62,7 @@ export default function ToastProvider({ children, limit, timeout }: Readonly<Toa
 
   return (
     <ToastContext value={memorizeValue}>
-      <div className="fixed top-20 right-0 z-50 mt-2 mr-5 mb-2 flex flex-col items-end gap-2">
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-5 sm:inset-x-auto sm:top-20 sm:right-5 sm:bottom-auto sm:items-end sm:px-0">
         {messages.map((message) => (
           <Toast
             key={`alert-${message.id}`}
