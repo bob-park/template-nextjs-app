@@ -19,7 +19,7 @@ export default function RQProvider({ children }: Readonly<{ children: React.Reac
   return (
     <QueryClientProvider client={queryClient}>
       {children}
-      <ReactQueryDevtools initialIsOpen={process.env.NODE_ENV !== 'production'} />
+      <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );
 }
