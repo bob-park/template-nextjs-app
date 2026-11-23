@@ -19,7 +19,7 @@ Root layout 에 `<OverlayProvider>` 가 등록되어 있어야 한다 (이미 �
 import { OverlayProvider } from 'overlay-kit';
 
 // in RootLayout
-<OverlayProvider>{children}</OverlayProvider>
+<OverlayProvider>{children}</OverlayProvider>;
 ```
 
 ## Opening a modal

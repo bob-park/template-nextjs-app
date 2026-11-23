@@ -30,7 +30,7 @@ jobs:
           # 최근 merge 커밋에서 PR 정보 추출
           MERGE_COMMIT_MSG=$(git log -1 --pretty=%s)
           echo "Merge commit message: $MERGE_COMMIT_MSG"
-          
+
           # PR 번호 추출 (예: "Merge pull request #123 from ...")
           if [[ "$MERGE_COMMIT_MSG" =~ Merge\ pull\ request\ \#([0-9]+) ]]; then
             PR_NUMBER="${BASH_REMATCH[1]}"
@@ -54,7 +54,7 @@ jobs:
                 repo: context.repo.repo,
                 pull_number: prNumber
               });
-            
+
               core.setOutput('title', pr.title);
               core.setOutput('labels', pr.labels.map(label => label.name).join(' '));
             } catch (error) {
@@ -68,10 +68,10 @@ jobs:
         run: |
           PR_TITLE="${{ steps.pr-details.outputs.title }}"
           LABELS="${{ steps.pr-details.outputs.labels }}"
-          
+
           echo "PR Title: $PR_TITLE"
           echo "Labels: $LABELS"
-          
+
           if [[ "$LABELS" == *"major"* ]] || [[ "$PR_TITLE" == *"[major]"* ]]; then
             echo "type=major" >> $GITHUB_OUTPUT
           elif [[ "$LABELS" == *"minor"* ]] || [[ "$PR_TITLE" == *"[minor]"* ]]; then

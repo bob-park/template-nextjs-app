@@ -23,18 +23,19 @@ side 에서 better-auth 로부터 access token 을 조회하여 `Authorization: 
 
 ### 환경 변수 (.env)
 
-| 변수                         | 설명                                                        | 비고                                                         |
-|------------------------------|-------------------------------------------------------------|--------------------------------------------------------------|
-| `BETTER_AUTH_URL`            | better-auth base URL (배포된 web 의 실제 URL)               |                                                              |
-| `BETTER_AUTH_SECRET`         | better-auth secret                                          | [generate-secret](https://better-auth.com/docs/installation) |
-| `OAUTH_PROVIDER_ID`          | better-auth OAuth provider id (callback 경로에 사용)         | 미설정 시 `default`                                          |
-| `OAUTH_HOST`                 | OAuth 2.0 Authorization Server host                         |                                                              |
-| `OAUTH_CLIENT_ID`            | OAuth 2.0 client id                                         |                                                              |
-| `OAUTH_CLIENT_SECRET`        | OAuth 2.0 client secret                                     |                                                              |
-| `OAUTH_SCOPES`               | 요청할 scope 목록 (공백으로 구분)                            | 예: `openid profile`                                         |
-| `API_HOST`                   | API proxy 대상 host (`/api/**` 요청이 전달되는 backend API) |                                                              |
+| 변수                  | 설명                                                        | 비고                                                         |
+| --------------------- | ----------------------------------------------------------- | ------------------------------------------------------------ |
+| `BETTER_AUTH_URL`     | better-auth base URL (배포된 web 의 실제 URL)               |                                                              |
+| `BETTER_AUTH_SECRET`  | better-auth secret                                          | [generate-secret](https://better-auth.com/docs/installation) |
+| `OAUTH_PROVIDER_ID`   | better-auth OAuth provider id (callback 경로에 사용)        | 미설정 시 `default`                                          |
+| `OAUTH_HOST`          | OAuth 2.0 Authorization Server host                         |                                                              |
+| `OAUTH_CLIENT_ID`     | OAuth 2.0 client id                                         |                                                              |
+| `OAUTH_CLIENT_SECRET` | OAuth 2.0 client secret                                     |                                                              |
+| `OAUTH_SCOPES`        | 요청할 scope 목록 (공백으로 구분)                           | 예: `openid profile`                                         |
+| `API_HOST`            | API proxy 대상 host (`/api/**` 요청이 전달되는 backend API) |                                                              |
 
 ### Redirect URI
+
 - {HOST}/api/auth/callback/{OAUTH_PROVIDER_ID}
 
 ## Spec
@@ -70,7 +71,7 @@ node version 관리는 기본적으로 `mise` (mise en place) 로 구성한다.
 mise trust
 
 # node 적용된 버전 확인
-mise ls 
+mise ls
 ```
 
 ## dir 구조
@@ -121,13 +122,13 @@ src
  * ProblemDetail
  */
 type ProblemDetail = {
-    type: string;
-    title: string;
-    status: number;
-    detail: string;
-    code: string;
-    timestamp: Date;
-    exception: string;
+  type: string;
+  title: string;
+  status: number;
+  detail: string;
+  code: string;
+  timestamp: Date;
+  exception: string;
 };
 
 // ...
@@ -140,23 +141,23 @@ type ProblemDetail = {
 
 // ...
 
-export function useUserRegister({onSuccess, onError}: QueryMutationHandle<User>) {
-    const queryClient = useQueryClient();
+export function useUserRegister({ onSuccess, onError }: QueryMutationHandle<User>) {
+  const queryClient = useQueryClient();
 
-    const {mutate, isPending} = useMutation({
-        mutationKey: ['users', 'register'],
-        mutationFn: (req: UserRegisterRequest) => register(req),
-        onSuccess: async (data) => {
-            onSuccess?.(data);
+  const { mutate, isPending } = useMutation({
+    mutationKey: ['users', 'register'],
+    mutationFn: (req: UserRegisterRequest) => register(req),
+    onSuccess: async (data) => {
+      onSuccess?.(data);
 
-            await queryClient.invalidateQueries({queryKey: ['users']});
-        },
-        onError: (err) => {
-            onError?.(err.data); // error handling
-        },
-    });
+      await queryClient.invalidateQueries({ queryKey: ['users'] });
+    },
+    onError: (err) => {
+      onError?.(err.data); // error handling
+    },
+  });
 
-    return {register: mutate, isLoading: isPending};
+  return { register: mutate, isLoading: isPending };
 }
 
 // ...
@@ -169,13 +170,13 @@ export function useUserRegister({onSuccess, onError}: QueryMutationHandle<User>)
 
 // ...
 
-const {register} = useUserRegister({
-    onSuccess: (data) => console.log(data),
-    onError: (err) => {
-        if (err.code === 'BAD_REQUEST') {
-            console.log('잘못된 요청');
-        }
-    },
+const { register } = useUserRegister({
+  onSuccess: (data) => console.log(data),
+  onError: (err) => {
+    if (err.code === 'BAD_REQUEST') {
+      console.log('잘못된 요청');
+    }
+  },
 });
 
 // ...
@@ -210,7 +211,7 @@ PR 제목에 `xxx` 인 경우 patch 버전이 `+1` 된다. 단, 같은 날인 �
 ```
 
 | 타입    | 동작                                                                      |
-|---------|---------------------------------------------------------------------------|
+| ------- | ------------------------------------------------------------------------- |
 | `patch` | 같은 날짜면 `rc[index]` 만 `+1`, 다른 날짜면 patch `+1` 후 `rc1` 로 리셋  |
 | `minor` | 날짜와 무관하게 minor `+1`, patch 는 `0`, `rc1` 로 리셋                   |
 | `major` | 날짜와 무관하게 major `+1`, minor / patch 는 `0`, `rc1` 로 리셋           |

@@ -17,13 +17,13 @@ related:
 
 [agent-browser](https://github.com/vercel-labs/agent-browser) drives Chrome over CDP from the command line. A snapshot returns the page's accessibility tree with an `@eN` ref per element, and actions take those refs.
 
-| Item | Value |
-| ---- | ----- |
-| Dev server | `yarn dev` (through mise, see [dev-env](./workflows/dev-env.md)) |
-| Base URL | origin of `BETTER_AUTH_URL` in `.env*` (e.g. `http://localhost:3000`) |
-| Browser | agent-browser session of its own (`--session`), headless |
-| Scenarios | `docs/ui-scenarios/` |
-| Results | `.ui-test-results/<YYYYMMDD-HHmm>/` (git-ignored) |
+| Item       | Value                                                                 |
+| ---------- | --------------------------------------------------------------------- |
+| Dev server | `yarn dev` (through mise, see [dev-env](./workflows/dev-env.md))      |
+| Base URL   | origin of `BETTER_AUTH_URL` in `.env*` (e.g. `http://localhost:3000`) |
+| Browser    | agent-browser session of its own (`--session`), headless              |
+| Scenarios  | `docs/ui-scenarios/`                                                  |
+| Results    | `.ui-test-results/<YYYYMMDD-HHmm>/` (git-ignored)                     |
 
 ### Base URL
 
@@ -102,12 +102,12 @@ agent-browser --session "$SESSION" snapshot -i        # 4) verify: new snapshot,
 
 ### Errors
 
-| Symptom | Response |
-| ------- | -------- |
-| `Ref not found` / `Element not found: @eN` / `Stale ref` | The page changed. Take a new snapshot, retry with a new ref. |
-| Click does nothing, or reports `covered by <…>` | An overlay covers the target. Dismiss it first. |
-| A `wait` times out | The expected result didn't appear. Snapshot to see the actual state and record it; don't just wait longer. |
-| `Failed to connect`, `Unknown command`, missing Chrome | Run `agent-browser doctor`. Don't run `doctor --fix` without asking the user. |
+| Symptom                                                  | Response                                                                                                   |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Ref not found` / `Element not found: @eN` / `Stale ref` | The page changed. Take a new snapshot, retry with a new ref.                                               |
+| Click does nothing, or reports `covered by <…>`          | An overlay covers the target. Dismiss it first.                                                            |
+| A `wait` times out                                       | The expected result didn't appear. Snapshot to see the actual state and record it; don't just wait longer. |
+| `Failed to connect`, `Unknown command`, missing Chrome   | Run `agent-browser doctor`. Don't run `doctor --fix` without asking the user.                              |
 
 - Three failures on the same step: record the scenario as **FAIL (blocked)** and move on. Never change the app code to get past it.
 
@@ -144,12 +144,15 @@ One file per scenario: `docs/ui-scenarios/<NN>-<name>.md`, in English.
 - Preconditions: …
 
 ## Steps
+
 1. …
 
 ## Expected
+
 - … (cite message keys or source labels with both texts where localized: `한국어` / `EN`)
 
 ## UX checks
+
 - …
 ```
 
@@ -166,20 +169,23 @@ Write `.ui-test-results/<YYYYMMDD-HHmm>/report.md`. Save the snapshot output and
 
 - Environment: macOS 15.x / Windows 11 / …, agent-browser <version>
 - Base URL: <origin>
-- Account: <masked, e.g. t***@example.com>
+- Account: <masked, e.g. t\*\*\*@example.com>
 
-| Scenario | Result | Notes |
-| -------- | ------ | ----- |
-| 01-auth-redirect | PASS | |
-| 03-theme | FAIL | dark not kept after reload |
+| Scenario         | Result | Notes                      |
+| ---------------- | ------ | -------------------------- |
+| 01-auth-redirect | PASS   |                            |
+| 03-theme         | FAIL   | dark not kept after reload |
 
 ## Failures
+
 - scenario / step, expected vs actual, evidence (snapshot, screenshot files), repro steps
 
 ## Accessibility issues
+
 - <component>: <what is unnamed or duplicated>
 
 ## UX suggestions
+
 - (works, but hard to use — be specific)
 ```
 

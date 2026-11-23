@@ -60,7 +60,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const theme = resolveTheme(cookieStore.get(COOKIE_NAME_THEME)?.value);
 
   return (
-    <html lang={htmlLang} data-theme={theme}> {/* htmlLang: see next-intl.md */}
+    <html lang={htmlLang} data-theme={theme}>
+      {' '}
+      {/* htmlLang: see next-intl.md */}
       <body>{children}</body>
     </html>
   );

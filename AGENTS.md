@@ -19,17 +19,20 @@ In the `superpowers` workflow, after every task is done and the whole-branch cod
 ## Map
 
 ### Foundations
+
 - [Project Overview](docs/agents/overview.md) — KeyFlow 연동 (better-auth) Next.js 템플릿의 목적과 경계
 - [Tech Stack](docs/agents/tech-stack.md) — 언어/프레임워크/라이브러리 핀 버전 위치
 - [Directory & Layout Rules](docs/agents/structure.md) — `src/` 트리, 도메인 추가 절차, `_layouts/` 규칙
 
 ### Conventions (`src/**/*.{ts,tsx}`)
+
 - [Module & Path Aliases](docs/agents/conventions/module-aliases.md)
 - [File Naming](docs/agents/conventions/naming.md)
 - [TypeScript](docs/agents/conventions/typescript.md)
 - [React Section Comments](docs/agents/conventions/react-sections.md)
 
 ### Library Patterns
+
 - [Zustand Slice](docs/agents/libs/zustand-slice.md) — `SlicePattern`, action naming, immer
 - [ky + React Query](docs/agents/libs/ky-react-query.md) — 공유 `api`, query key, mutation, Server fetch+cache, RQProvider, HydrationBoundary
 - [Tailwind 4 + daisyUI 5](docs/agents/libs/tailwind-daisyui.md) — `classnames`, theme cookie
@@ -38,11 +41,13 @@ In the `superpowers` workflow, after every task is done and the whole-branch cod
 - [overlay-kit](docs/agents/libs/overlay-kit.md) — `overlay.open` + `close`/`unmount` cleanup timing
 
 ### Workflows
+
 - [Dev Environment & Lint/Format](docs/agents/workflows/dev-env.md) — `mise`, `yarn`, lint 명령
 - [Git Workflow](docs/agents/workflows/git.md) — branch, commit prefix, PR base
 - [Build & Release](docs/agents/workflows/build-release.md) — Docker buildx bake, version pattern
 
 ### Testing
+
 - [UI Testing](docs/agents/ui-testing.md) — `agent-browser` skill 로 실행 중인 앱 검증, P0 시나리오 `docs/ui-scenarios/`, 리포트 `.ui-test-results/`
 
 ## UI Testing (agent-browser)

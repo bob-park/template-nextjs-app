@@ -32,6 +32,7 @@ Server Components, Route Handlers, and `generateMetadata` cannot use the shared 
 ```tsx
 // src/app/(selected)/conferences/[id]/layout.tsx
 import { cache } from 'react';
+
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 
@@ -126,9 +127,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html>
       <body>
         <RQProvider>
-          <HydrationBoundary state={dehydratedState}>
-            {children}
-          </HydrationBoundary>
+          <HydrationBoundary state={dehydratedState}>{children}</HydrationBoundary>
         </RQProvider>
       </body>
     </html>
