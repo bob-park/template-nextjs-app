@@ -56,7 +56,7 @@ export default async function RootLayout({
 
   return (
     <html lang={htmlLang} data-theme={theme} className={figtree.variable}>
-      <body className="bg-base-100 text-base-content relative flex min-h-screen flex-col font-sans">
+      <body className="bg-base-200 text-base-content relative flex min-h-screen flex-col font-sans">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <RQProvider>
             <HydrationBoundary state={dehydratedState}>

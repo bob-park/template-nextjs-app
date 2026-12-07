@@ -40,7 +40,7 @@ const UserItem = ({
   return (
     <div
       className={cx(
-        'flex cursor-pointer flex-row items-center gap-2 rounded-xl px-5 py-3 transition-all duration-300 hover:bg-gray-50',
+        'hover:bg-base-100 flex cursor-pointer flex-row items-center gap-2 rounded-xl px-5 py-3 transition-all duration-300',
       )}
       onClick={handleRowClick}
     >
@@ -62,7 +62,7 @@ const UserItem = ({
             </div>
             <p
               className={cx(
-                'text-semibold w-full text-xs text-gray-400',
+                'text-semibold text-neutral w-full text-xs',
                 user.isDeleted && 'line-through decoration-double',
               )}
             >{`@${user.userId}`}</p>
@@ -75,12 +75,12 @@ const UserItem = ({
         </div>
       </div>
       <div className="w-36 flex-none">
-        <div className="text-center text-gray-500">
+        <div className="text-neutral text-center">
           <TimeAgoKo datetime={user.createdDate} />
         </div>
       </div>
       <div className="w-36 flex-none">
-        <div className="text-center text-gray-500">
+        <div className="text-neutral text-center">
           {user.lastModifiedDate && <TimeAgoKo datetime={user.lastModifiedDate} />}
         </div>
       </div>
@@ -92,13 +92,13 @@ const UserItem = ({
             e.stopPropagation();
           }}
         >
-          <button className="btn btn-ghost btn-circle text-gray-400" tabIndex={0}>
+          <button className="btn btn-ghost btn-circle text-neutral" tabIndex={0}>
             <BsThreeDotsVertical className="size-6" />
           </button>
-          <ul tabIndex={0} className="menu dropdown-content rounded-box z-[1] mt-1 w-36 bg-[#f5f7ff] p-2 shadow">
+          <ul tabIndex={0} className="menu dropdown-content rounded-box bg-base-100 z-[1] mt-1 w-36 p-2 shadow">
             <li>
               <div
-                className={cx('flex flex-row items-center', !user.isDeleted && 'text-gray-300')}
+                className={cx('flex flex-row items-center', !user.isDeleted && 'text-base-content/40')}
                 onClick={handleRestore}
               >
                 <div className="w-6 flex-none">
@@ -112,8 +112,8 @@ const UserItem = ({
             <li>
               <div
                 className={cx(
-                  'flex flex-row items-center hover:bg-red-100',
-                  isMe || user.isDeleted ? 'text-gray-300' : 'text-red-400',
+                  'hover:bg-error/10 flex flex-row items-center',
+                  isMe || user.isDeleted ? 'text-base-content/40' : 'text-error',
                 )}
                 onClick={handleDelete}
               >
@@ -148,18 +148,18 @@ export default function UserList({
   return (
     <div className="flex size-full flex-col gap-2">
       {/* headers */}
-      <div className="flex flex-row gap-2 rounded-xl bg-gray-50 px-5 py-3">
+      <div className="bg-base-100 flex flex-row gap-2 rounded-xl px-5 py-3">
         <div className="w-96 shrink">
-          <p className="text-center font-semibold text-gray-400">사용자</p>
+          <p className="text-neutral text-center font-semibold">사용자</p>
         </div>
         <div className="w-28 flex-none">
-          <p className="text-center font-semibold text-gray-400">역할</p>
+          <p className="text-neutral text-center font-semibold">역할</p>
         </div>
         <div className="w-36 flex-none">
-          <p className="text-center font-semibold text-gray-400">등록일</p>
+          <p className="text-neutral text-center font-semibold">등록일</p>
         </div>
         <div className="w-36 flex-none">
-          <p className="text-center font-semibold text-gray-400">수정일</p>
+          <p className="text-neutral text-center font-semibold">수정일</p>
         </div>
         <div className="w-12 flex-none"></div>
       </div>
