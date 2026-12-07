@@ -10,6 +10,7 @@ import UserRoleBadge from '@/domain/users/components/UserRoleBadge';
 import TimeAgoKo from '@/shared/components/timeago';
 
 import cx from 'classnames';
+import { useTranslations } from 'next-intl';
 
 const UserItem = ({
   isMe = false,
@@ -24,6 +25,9 @@ const UserItem = ({
   onDelete?: (id: string) => void;
   onRestore?: (id: string) => void;
 }>) => {
+  // hooks
+  const t = useTranslations('users');
+
   // handle
   const handleRowClick = () => {
     onClick?.(user.id);
@@ -92,8 +96,13 @@ const UserItem = ({
             e.stopPropagation();
           }}
         >
-          <button className="btn btn-ghost btn-circle text-neutral" tabIndex={0}>
-            <BsThreeDotsVertical className="size-6" />
+          <button
+            type="button"
+            className="btn btn-ghost btn-circle text-neutral"
+            aria-label={t('actions', { name: user.username })}
+            tabIndex={0}
+          >
+            <BsThreeDotsVertical aria-hidden="true" className="size-6" />
           </button>
           <ul tabIndex={0} className="menu dropdown-content rounded-box bg-base-100 z-[1] mt-1 w-36 p-2 shadow">
             <li>
