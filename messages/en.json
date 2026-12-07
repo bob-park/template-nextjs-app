@@ -6,7 +6,7 @@
   "common": {
     "appName": "Template",
     "logout": "Log out",
-    "back": "Go back",
+    "home": "Go to home",
     "notFound": "Page not found",
     "forbidden": "Access denied"
   },
@@ -33,5 +33,24 @@
     "success": "Done",
     "error": "Error",
     "close": "Close"
+  },
+  "users": {
+    "actions": "Actions for {name}",
+    "me": "Me",
+    "deleted": "Deleted",
+    "restore": "Restore user",
+    "delete": "Delete",
+    "columns": {
+      "user": "User",
+      "role": "Role",
+      "created": "Created",
+      "modified": "Updated",
+      "actions": "Actions"
+    },
+    "roles": {
+      "ROLE_ADMIN": "Admin",
+      "ROLE_MANAGER": "Manager",
+      "ROLE_USER": "User"
+    }
   }
 }

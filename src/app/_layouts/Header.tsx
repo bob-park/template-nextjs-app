@@ -20,7 +20,7 @@ export default async function Header() {
   const username = userinfo?.name?.trim();
 
   return (
-    <header className="border-base-300 flex w-full flex-wrap items-center justify-between gap-4 border-b px-6 py-3">
+    <header className="border-base-300 bg-base-100 flex w-full flex-wrap items-center justify-between gap-4 border-b px-6 py-3">
       <div className="flex items-center gap-2.5">
         <span aria-hidden="true" className="bg-primary size-7 rounded-lg" />
         <span className="text-lg font-bold tracking-tight">{t('appName')}</span>

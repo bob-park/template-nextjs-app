@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { IBM_Plex_Sans } from 'next/font/google';
+import { Figtree } from 'next/font/google';
 import { cookies } from 'next/headers';
 
 import { HydrationBoundary, QueryClient, dehydrate } from '@tanstack/react-query';
@@ -22,10 +22,10 @@ import './globals.css';
 
 const COOKIE_NAME_THEME = 'theme';
 
-const plex = IBM_Plex_Sans({
+const figtree = Figtree({
   weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
-  variable: '--font-plex',
+  variable: '--font-figtree',
   display: 'swap',
 });
 
@@ -55,8 +55,8 @@ export default async function RootLayout({
   const dehydratedState = dehydrate(queryClient);
 
   return (
-    <html lang={htmlLang} data-theme={theme} className={plex.variable}>
-      <body className="bg-base-100 text-base-content relative flex min-h-screen flex-col font-sans">
+    <html lang={htmlLang} data-theme={theme} className={figtree.variable}>
+      <body className="bg-base-200 text-base-content relative flex min-h-screen flex-col font-sans">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <RQProvider>
             <HydrationBoundary state={dehydratedState}>

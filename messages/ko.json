@@ -6,7 +6,7 @@
   "common": {
     "appName": "Template",
     "logout": "로그아웃",
-    "back": "돌아가기",
+    "home": "홈으로",
     "notFound": "페이지를 찾을 수 없습니다",
     "forbidden": "접근 권한이 없습니다"
   },
@@ -33,5 +33,24 @@
     "success": "완료",
     "error": "오류",
     "close": "닫기"
+  },
+  "users": {
+    "actions": "{name} 메뉴",
+    "me": "나",
+    "deleted": "삭제됨",
+    "restore": "사용자 복원",
+    "delete": "삭제",
+    "columns": {
+      "user": "사용자",
+      "role": "역할",
+      "created": "등록일",
+      "modified": "수정일",
+      "actions": "메뉴"
+    },
+    "roles": {
+      "ROLE_ADMIN": "관리자",
+      "ROLE_MANAGER": "운영자",
+      "ROLE_USER": "사용자"
+    }
   }
 }

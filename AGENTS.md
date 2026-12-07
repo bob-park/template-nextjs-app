@@ -77,6 +77,8 @@ The app integrates directly with the KeyFlow Authorization Server via
 
 - For any design or UI task, always check [`docs/design/`](docs/design/) first
   and follow its prompt templates and design guides.
+- The design system is Astryx: [`docs/design/astryx-design.md`](docs/design/astryx-design.md)
+  is the source for tokens and the daisyUI mapping.
 - For any design or UI task, always show **at least 3 mockup designs** via the
   superpowers visual companion (brainstorming) before touching `src/`.
 - Always use the `ui-ux-pro-max` skill when authoring UI mockup designs.
@@ -92,3 +94,21 @@ The app integrates directly with the KeyFlow Authorization Server via
 - Server-side data fetch → `libs/ky-react-query.md` 의 "Server-side fetch" 섹션
 - PR 올리기 → `workflows/git.md`
 - 실행 중인 앱 보기 / UI 테스트 → `ui-testing.md` → `workflows/dev-env.md`
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

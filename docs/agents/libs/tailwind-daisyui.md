@@ -12,5 +12,5 @@ related:
 
 - Compose class names with `classnames` (`import cx from 'classnames'`). Do not hand-concatenate template strings for conditional classes.
 - Prefer daisyUI components/tokens (`btn`, `badge`, `menu`, `dropdown`, `modal`, ...) before reaching for raw Tailwind primitives.
-- Theme tokens (Kraken palette, radius, shadows, font) are defined once in `src/app/globals.css`; components never hard-code hex colors. daisyUI built-in themes are off (`themes: false`); `light` and `dark` are the only themes. Source: `docs/design/kraken-design.md`.
+- Theme tokens (Astryx palette, radius, shadows, font) are defined once in `src/app/globals.css`; components never hard-code hex colors. daisyUI built-in themes are off (`themes: false`); `light` and `dark` are the only themes. Source: `docs/design/astryx-design.md`. The page background is `bg-base-200`; content goes on `bg-base-100` cards.
 - Theme is cookie-driven via `data-theme` on `<html>`. See `src/shared/providers/theme/ThemeProvider.tsx`.

@@ -6,25 +6,29 @@
   themes: false;
 }
 
-/* Kraken tokens — source: docs/design/kraken-design.md */
+/* Astryx tokens — source: docs/design/astryx-design.md */
 @plugin 'daisyui/theme' {
   name: 'light';
   default: true;
   color-scheme: light;
 
   --color-base-100: #ffffff;
-  --color-base-200: #f6f6f8;
-  --color-base-300: #dedee5;
-  --color-base-content: #101114;
-  --color-primary: #7132f5;
+  --color-base-200: #f1f1f1;
+  --color-base-300: #d4d4d4;
+  --color-base-content: #000000;
+  --color-primary: #1b1b1b;
   --color-primary-content: #ffffff;
-  --color-secondary: #5741d8;
-  --color-secondary-content: #ffffff;
-  --color-neutral: #686b82;
+  --color-secondary: #d4d4d4;
+  --color-secondary-content: #111111;
+  --color-neutral: #474747;
   --color-neutral-content: #ffffff;
-  --color-success: #149e61;
+  --color-info: #0074e2;
+  --color-info-content: #ffffff;
+  --color-success: #198100;
   --color-success-content: #ffffff;
-  --color-error: #d1293d;
+  --color-warning: #ffce2f;
+  --color-warning-content: #111111;
+  --color-error: #c9303a;
   --color-error-content: #ffffff;
 
   --radius-selector: 0.5rem;
@@ -35,26 +39,29 @@
   --noise: 0;
 }
 
-/* dark values are this template's proposal; the design doc defines light only */
 @plugin 'daisyui/theme' {
   name: 'dark';
   prefersdark: false;
   color-scheme: dark;
 
-  --color-base-100: #101114;
-  --color-base-200: #17181d;
-  --color-base-300: #2c2d36;
-  --color-base-content: #f3f3f6;
-  --color-primary: #7132f5;
-  --color-primary-content: #ffffff;
-  --color-secondary: #855bfb;
+  --color-base-100: #262626;
+  --color-base-200: #1b1b1b;
+  --color-base-300: #525252;
+  --color-base-content: #ffffff;
+  --color-primary: #f1f1f1;
+  --color-primary-content: #111111;
+  --color-secondary: #474747;
   --color-secondary-content: #ffffff;
-  --color-neutral: #9497a9;
-  --color-neutral-content: #101114;
-  --color-success: #149e61;
-  --color-success-content: #ffffff;
-  --color-error: #d1293d;
-  --color-error-content: #ffffff;
+  --color-neutral: #9e9e9e;
+  --color-neutral-content: #111111;
+  --color-info: #6d9cfe;
+  --color-info-content: #111111;
+  --color-success: #64af4c;
+  --color-success-content: #111111;
+  --color-warning: #ffce2f;
+  --color-warning-content: #111111;
+  --color-error: #ff705d;
+  --color-error-content: #111111;
 
   --radius-selector: 0.5rem;
   --radius-field: 0.75rem;
@@ -70,24 +77,24 @@
   --shadow-toast: 0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(16, 24, 40, 0.04);
 }
 
-/* icon / text colors on the soft level tints. success = Kraken "Green Dark"; error red and the dark values are this template's proposal */
+/* icon / text colors on the soft level tints — Astryx --color-on-success-muted, --color-text-{error,accent} */
 :root {
-  --success-strong: #026b3f;
-  --error-strong: #a3182b;
-  --message-strong: #7132f5;
+  --success-strong: #00490b;
+  --error-strong: #c0262c;
+  --message-strong: #1b1b1b;
 }
 
 [data-theme='dark'] {
-  --success-strong: #4fd49b;
-  --error-strong: #ff7a8a;
-  --message-strong: #855bfb;
+  --success-strong: #90ca90;
+  --error-strong: #ffaea7;
+  --message-strong: #f1f1f1;
 }
 
 @theme inline {
   --color-success-strong: var(--success-strong);
   --color-error-strong: var(--error-strong);
   --color-message-strong: var(--message-strong);
-  --font-sans: var(--font-plex), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-figtree), 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 @keyframes toast-in {
