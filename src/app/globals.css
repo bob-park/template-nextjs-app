@@ -77,9 +77,9 @@
   --shadow-toast: 0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(16, 24, 40, 0.04);
 }
 
-/* icon / text colors on the soft level tints — Astryx --color-text-{success,error,accent} */
+/* icon / text colors on the soft level tints — Astryx --color-on-success-muted, --color-text-{error,accent} */
 :root {
-  --success-strong: #2f7d33;
+  --success-strong: #00490b;
   --error-strong: #c0262c;
   --message-strong: #1b1b1b;
 }

@@ -189,7 +189,7 @@ The app consumes Astryx through the daisyUI `light` / `dark` themes in `src/app/
 | `success` / `success-content`         | `--color-success` / `on-success`       | `#198100` / `#ffffff` | `#64af4c` / `#111111` |
 | `warning` / `warning-content`         | `--color-warning` / `on-warning`       | `#ffce2f` / `#111111` | `#ffce2f` / `#111111` |
 | `error` / `error-content`             | `--color-error` / `on-error`           | `#c9303a` / `#ffffff` | `#ff705d` / `#111111` |
-| `success-strong`                      | `--color-text-success`                 | `#2f7d33`             | `#90ca90`             |
+| `success-strong`                      | `--color-on-success-muted`             | `#00490b`             | `#90ca90`             |
 | `error-strong`                        | `--color-text-error`                   | `#c0262c`             | `#ffaea7`             |
 | `message-strong`                      | `--color-text-accent`                  | `#1b1b1b`             | `#f1f1f1`             |
 | `radius-selector` / `field` / `box`   | `--radius-inner / element / container` | 8 / 12 / 16px         | same                  |

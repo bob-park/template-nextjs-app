@@ -6,11 +6,11 @@
 ## Steps
 
 1. Navigate to `$BASE_URL/__ui-test-not-found`. Snapshot and screenshot.
-2. Click the button `돌아가기` / `Go back` (`common.back`). Snapshot.
+2. Click the link `홈으로` / `Go to home` (`common.home`). Snapshot.
 
 ## Expected
 
-- Step 1: the not-found screen (`src/app/not-found.tsx`) with a button named `돌아가기` / `Go back`.
+- Step 1: the not-found screen (`src/app/not-found.tsx`) with the heading `페이지를 찾을 수 없습니다` / `Page not found` (`common.notFound`) and a link named `홈으로` / `Go to home`.
 - Step 2: back on `$BASE_URL/` with the header visible.
 
 ## UX checks
