@@ -9,7 +9,7 @@ related:
 
 # Git Workflow
 
-> `main` / `develop` / `feature/*` / `hotfix/*` 4-branch 모델. feature PR base 는 반드시 `develop`. 커밋 prefix = `feat / refactor / fix / build / docs / test`. PR 제목의 `[major]` / `[minor]` 토큰이 version bump 를 결정.
+> `main` / `develop` / `feature/*` / `hotfix/*` 4-branch 모델. feature PR base 는 반드시 `main`. 커밋 prefix = `feat / refactor / fix / build / docs / test`. PR 제목의 `[major]` / `[minor]` 토큰이 version bump 를 결정.
 
 ## Branch naming
 
@@ -23,7 +23,7 @@ These are the target conventions. The repository currently ships with `main` onl
 Rules:
 
 - Use lowercase, kebab-case for `<topic>` (e.g., `feature/asset-upload`, `hotfix/jwt-scope-mapping`).
-- When opening a PR from a `feature/*` branch, the base branch **MUST** be `develop`. Targeting `main` directly is not allowed for feature work; promotion to `main` happens through a separate `develop` → `main` release PR.
+- When opening a PR from a `feature/*` branch, the base branch **MUST** be `main`.
 - Do not commit directly to `main` or `develop` — always go through a PR.
 - A tag is created on `main` when a release ships; tag name follows the version pattern in [PR title & version bump](#pr-title--version-bump).
 

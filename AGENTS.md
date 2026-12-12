@@ -11,7 +11,7 @@ frontmatter (`title`, `scope`, `applies_to`, `related`) 와 TL;DR blockquote 로
 
 In the `superpowers` workflow, after every task is done and the whole-branch code review is finished, do this **before** `finishing-a-development-branch`:
 
-1. List the UI files this branch changed: `git diff <base>...HEAD --name-only` (`<base>` is `develop` for `feature/*`, `main` for `hotfix/*`; use `main` if `develop` does not exist yet). UI files are `src/**/*.{tsx,css}` and `messages/{en,ko}.json`.
+1. List the UI files this branch changed: `git diff <base>...HEAD --name-only` (`<base>` is `main`). UI files are `src/**/*.{tsx,css}` and `messages/{en,ko}.json`.
 2. If any UI file changed, run the `better-interface` skill from `jakubkrehel/skills` (it covers the other `better-*` skills in one ranked report), scoped to the screens and components this branch changed. Don't review screens the branch didn't touch. If the skill isn't installed, stop and tell the user; don't skip the step.
 3. Treat `HIGH` findings like Critical/Important code-review findings: fix them, then rerun `yarn lint` and recheck light/dark and ko/en ([UI Testing](docs/agents/ui-testing.md)). Report the rest as a list; don't fix them.
 4. Never make a design change the plan doesn't contain without asking first. This includes a `HIGH` fix that changes how the UI looks (tokens, colors, layout, copy).
